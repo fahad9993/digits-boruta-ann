@@ -1,5 +1,5 @@
-Boruta==0.4.3
-scikit-learn==1.8.0
+Boruta
+scikit-learn
 numpy
 matplotlib
 ipykernel
