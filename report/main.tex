@@ -1,0 +1,259 @@
+\documentclass[12pt]{article}
+
+% ---------- Packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+%\usepackage{cleveref}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{tocloft}
+\usepackage{subcaption}
+
+\graphicspath{{./figures/}}
+
+% ---------- Code listing style (for Python code blocks) ----------
+\lstdefinestyle{python}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{teal},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4
+}
+\lstset{style=python}
+
+\lstdefinestyle{compact}{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,   % smaller than \small
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{teal},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    columns=fullflexible,
+    xleftmargin=1em
+}
+
+% \shot{path}{caption}{label}
+\newcommand{\shot}[3]{%
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{#1}
+        \caption{#2}\label{#3}
+\end{figure}}
+
+% \shotpair{path1}{path2}{caption}{label}  (two stacked images, one caption)
+\newcommand{\shotpair}[4]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{#1}\\[6pt]
+        \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{#2}
+        \caption{#3}\label{#4}
+\end{figure}}
+
+
+% ---------- Cover page color (adjust RGB to match your exact previous shade if needed) ----------
+\definecolor{blue-x}{HTML}{4472C4}
+
+% Optional: nicer listing names
+\renewcommand{\lstlistlistingname}{List of Listings}
+\renewcommand{\lstlistingname}{Listing}
+
+% Skip indentation for paragraphs but keep in between spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+% Control section heading and spacing
+\titleformat{\section}
+{\normalfont\Large\bfseries}
+{\thesection}
+{1em}
+{}
+
+\titlespacing*{\section}
+{0pt}{2.0ex}{0.8ex}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries}
+{\thesubsection}
+{1em}
+{}
+
+\titlespacing*{\subsection}
+{0pt}{1.5ex}{0.6ex}
+
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries}
+{\thesubsubsection}
+{1em}
+{}
+
+\titlespacing*{\subsubsection}
+{0pt}{1.2ex}{0.4ex}
+
+% Caption setup
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    skip=4pt
+}
+
+\captionsetup[subfigure]{
+    font=small,
+    skip=2pt
+}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COVER PAGE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{titlepage}
+    \centering
+    %\vspace*{\fill}
+
+    {\fontsize{20pt}{22pt}\selectfont\textbf{\textcolor{blue-x}{``Random Forest Classification on the Digits Dataset''}}}
+
+    \vfill
+
+    {\fontsize{18pt}{20pt}\selectfont\textbf{\textcolor{blue-x}{Submitted by}}}
+
+    \vspace{8pt}
+
+    {\fontsize{14pt}{16pt}\selectfont \textbf{Name}: Md. Fahad Rahman}\\[8pt]
+    {\fontsize{14pt}{16pt}\selectfont \textbf{ID}: 20251702}
+
+    \vfill
+
+    {\fontsize{14pt}{16pt}\selectfont\textbf{Submission Date}: \today}
+
+    \vfill
+
+    {\large\textbf{\underline{WMASDS\_22: Machine Learning for Data Science (Section: A)}}}\\[8pt]
+
+    {\large\textbf{Spring 2026}}
+
+    \vfill
+
+    \includegraphics{ju_logo.jpg}
+
+    \vfill
+
+    {\fontsize{18pt}{20pt}\selectfont\textbf{\textcolor{blue-x}{Submitted to}}}
+
+    \vspace{8pt}
+
+    {\fontsize{14pt}{16pt}\selectfont Md. Habibur Rahman}\\[8pt]
+    {\fontsize{14pt}{16pt}\selectfont Associate Professor}
+
+
+    \vfill
+
+    {\fontsize{18pt}{20pt}\selectfont\textbf{\textcolor{blue-x}{Department of Statistics \& Data Science}}}\\[8pt]
+
+    {\fontsize{18pt}{20pt}\selectfont\textbf{\textcolor{blue-x}{Jahangirnagar University}}}
+
+    %\vspace*{\fill}
+\end{titlepage}
+
+% =========================================================
+% TABLE OF CONTENTS, LIST OF FIGURES, LIST OF TABLES
+% =========================================================
+
+\clearpage
+
+\begingroup
+
+% Suppress page numbers throughout the front matter
+\pagestyle{empty}
+
+% Also suppress page numbers on pages that force the 'plain' style
+\makeatletter
+\let\ps@plain\ps@empty
+\makeatother
+
+% Table of Contents
+%\begingroup
+%\setlength{\cftbeforesecskip}{8pt}
+\tableofcontents
+%\endgroup
+\clearpage
+
+% List of Figures
+\listoffigures
+% \clearpage
+
+% List of Tables
+\listoftables
+
+% List of Listings
+%\lstlistoflistings
+\clearpage
+
+\endgroup
+
+% Restore page numbering for the main report
+\pagestyle{plain}
+
+
+% =========================================================
+%  Main report
+% =========================================================
+
+\section{Introduction}
+% Introduce handwritten digit classification, motivation, and objectives.
+
+\section{Dataset and Preprocessing}
+% Describe the scikit-learn Digits dataset, features, target classes, and split.
+% Explain any preprocessing and the decisions behind it.
+
+\section{Methodology}
+\subsection{Boruta Feature Selection}
+% Explain the feature-selection procedure and selected pixel features.
+
+\subsection{Artificial Neural Network}
+% Describe the network architecture, training setup, and chosen parameters.
+
+\subsection{Experimental Design}
+% Document random seeds, validation strategy, metrics, and test-set use.
+
+\section{Results}
+\subsection{Boruta Selection Results}
+% Summarize selected features and include relevant figures or tables.
+
+\subsection{Classification Performance}
+% Report evaluation metrics and discuss the confusion matrix and errors.
+
+\section{Discussion}
+% Interpret findings, limitations, and possible sources of error.
+
+\section{Conclusion}
+% Summarize the outcome and suggest practical next steps.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+% Add cited sources here, or replace this section with a bibliography setup.
+
+\appendix
+\section{Additional Material}
+\end{document}
