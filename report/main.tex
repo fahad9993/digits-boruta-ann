@@ -9,6 +9,8 @@
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{references.bib}
 %\usepackage{cleveref}
 \usepackage{caption}
 \usepackage{titlesec}
@@ -17,7 +19,6 @@
 \usepackage{setspace}
 \onehalfspacing
 \usepackage{tocloft}
-\usepackage{subcaption}
 
 \graphicspath{{./figures/}}
 
@@ -117,17 +118,15 @@
     skip=4pt
 }
 
-\captionsetup[subfigure]{
-    font=small,
-    skip=2pt
-}
-
 \begin{document}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % COVER PAGE
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% The titlepage environment resets the page counter to 1, which can
+% collide with the first numbered page's hyperref anchor.
+\hypersetup{pageanchor=false}
 \begin{titlepage}
     \centering
     %\vspace*{\fill}
@@ -175,6 +174,7 @@
 
     %\vspace*{\fill}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 % =========================================================
 % TABLE OF CONTENTS, LIST OF FIGURES, LIST OF TABLES
@@ -222,6 +222,10 @@
 
 \section{Introduction}
 % Introduce handwritten digit classification, motivation, and objectives.
+The digits dataset was created by collecting 250 samples from 44 writers. The samples written by 30 writers are used for training, cross-validation and writer dependent testing, and the digits written by the other 14 are used for writer independent testing. This database is also available in the UNIPEN format \parencite{alpaydin1996penbased}
+
+
+
 
 \section{Dataset and Preprocessing}
 % Describe the scikit-learn Digits dataset, features, target classes, and split.
@@ -252,7 +256,8 @@
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
-% Add cited sources here, or replace this section with a bibliography setup.
+
+\printbibliography[heading=none]
 
 \appendix
 \section{Additional Material}
