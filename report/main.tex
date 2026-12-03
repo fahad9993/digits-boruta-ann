@@ -246,14 +246,30 @@ The dataset was divided into training and test sets using an 80:20 ratio. This r
 Before feature selection, the training and test sets were separated to prevent data leakage. The Boruta algorithm was then fitted using only the training data, and the selected features were applied to both sets. Boruta identified 50 relevant features out of the original 64 pixel features. Finally, \texttt{StandardScaler} was applied within the ANN pipeline to standardize the selected features before model training. No missing-value imputation was required.
 
 \section{Methodology}
+
 \subsection{Boruta Feature Selection}
-% Explain the feature-selection procedure and selected pixel features.
+
+Boruta was used to identify relevant pixel features from the original 64 features. It works by creating shuffled copies of the original features, known as shadow features, and comparing their importance with that of the original features using a Random Forest classifier.
+
+In this study, the Random Forest classifier was configured with a maximum depth of 5 and a fixed random state of 20251702. Boruta was run with \texttt{n\_estimators=auto}, \texttt{perc=100}, and a maximum of 50 iterations. With \texttt{perc=100}, each original feature was compared against the highest importance among the shadow features. Features consistently performing better than this benchmark were confirmed as relevant.
+
+Boruta selected 50 out of the 64 original pixel features. No tentative features remained. The selected features were then used as inputs for training the ANN. Feature selection was performed using only the training data to avoid data leakage.
 
 \subsection{Artificial Neural Network}
-% Describe the network architecture, training setup, and chosen parameters.
+
+A feedforward Artificial Neural Network (ANN) was developed using Scikit-learn's \texttt{MLPClassifier}. The network consists of three layers: an input layer with 50 neurons, one hidden layer with 32 neurons, and an output layer with 10 neurons representing the digit classes (0–9).
+
+The hidden layer uses the ReLU activation function, while the Adam optimizer is used to update the network weights during training. Before training, the selected features were standardized using \texttt{StandardScaler}. The maximum number of training iterations was set to 500, and the random state was fixed at 20251702 to support reproducibility.
+
+The model was trained using the selected features from the training set. After training, it was used to predict digit classes for the selected features in the test set.
 
 \subsection{Experimental Design}
-% Document random seeds, validation strategy, metrics, and test-set use.
+
+The experiment used a fixed random state of 20251702 throughout the data splitting, Boruta feature selection, Random Forest, and ANN procedures. The dataset was divided into training and test sets using an 80:20 stratified split. This produced 1,437 training images and 360 test images while maintaining similar class proportions in both sets.
+
+The Boruta algorithm and ANN were fitted using only the training data. The test set was kept separate during these steps and used only for final model evaluation. No separate validation set or cross-validation procedure was used.
+
+Model performance was evaluated using accuracy, macro-averaged F1-score, a classification report, and a confusion matrix. Accuracy measures the overall proportion of correctly classified images, while macro F1-score gives equal weight to each digit class. The classification report provides precision, recall, and F1-score for each class, and the confusion matrix shows the distribution of correct and incorrect predictions.
 
 \section{Results}
 \subsection{Boruta Selection Results}
