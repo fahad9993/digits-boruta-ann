@@ -222,10 +222,20 @@
 
 \section{Introduction}
 % Introduce handwritten digit classification, motivation, and objectives.
-The digits dataset was created by collecting 250 samples from 44 writers. The samples written by 30 writers are used for training, cross-validation and writer dependent testing, and the digits written by the other 14 are used for writer independent testing. This database is also available in the UNIPEN format \parencite{alpaydin1996penbased}
 
+Handwritten digit recognition is an important problem in pattern recognition and machine learning. Previous research has explored pen-based handwritten digit recognition using different representations of digit patterns \parencite{alpaydin1996penbased}. Such recognition systems have applications in postal mail sorting, bank check processing, and digitizing handwritten documents.
 
+In this study, we use the handwritten digits dataset provided by Scikit-learn. It contains 1,797 images of handwritten digits (0–9), each represented by an 8 $\times$ 8 grid of pixel intensities. Therefore, each image has 64 features. This study applies the Boruta feature selection algorithm to identify relevant pixel features and uses the selected features to train an Artificial Neural Network (ANN). The model is evaluated on a separate test dataset.
 
+\subsection{Objectives}
+The primary objectives of this study are:
+\begin{itemize}
+    \item To identify relevant pixel features using the Boruta feature selection algorithm.
+
+    \item To develop an ANN model using the selected features for handwritten digit classification.
+
+    \item To evaluate the model's performance on unseen data using appropriate classification metrics.
+\end{itemize}
 
 \section{Dataset and Preprocessing}
 % Describe the scikit-learn Digits dataset, features, target classes, and split.
