@@ -221,7 +221,6 @@
 % =========================================================
 
 \section{Introduction}
-% Introduce handwritten digit classification, motivation, and objectives.
 
 Handwritten digit recognition is an important problem in pattern recognition and machine learning. Previous research has explored pen-based handwritten digit recognition using different representations of digit patterns \parencite{alpaydin1996penbased}. Such recognition systems have applications in postal mail sorting, bank check processing, and digitizing handwritten documents.
 
@@ -239,7 +238,9 @@ The primary objectives of this study are:
 
 \section{Dataset and Preprocessing}
 
-This study uses the Digits dataset available in Scikit-learn. It contains 1,797 grayscale images of handwritten digits from 0 to 9. Each image is represented by an 8 $\times$ 8 grid of pixels, resulting in 64 features per image. Each pixel has an intensity value ranging from 0 to 16, where higher values represent darker pixels. The target variable consists of ten classes, corresponding to the digits 0–9.
+This study uses the Digits dataset available in Scikit-learn. It contains 1,797 grayscale images of handwritten digits from 0 to 9. Each image is represented by an 8 $\times$ 8 grid of pixels, resulting in 64 features per image. Each pixel has an intensity value ranging from 0 to 16, where higher values represent darker pixels. Examples of the handwritten digit images are shown in \autoref{fig:digit_examples}.
+
+\shot{digit_examples.png}{Examples of handwritten digit images from the Scikit-learn Digits dataset.}{fig:digit_examples}
 
 The dataset was divided into training and test sets using an 80:20 ratio. This resulted in 1,437 training images and 360 test images. Stratified sampling was used to maintain approximately the same proportion of each digit in both sets. A fixed random state of 20251702 was applied to ensure reproducibility.
 
@@ -272,23 +273,61 @@ The Boruta algorithm and ANN were fitted using only the training data. The test 
 Model performance was evaluated using accuracy, macro-averaged F1-score, a classification report, and a confusion matrix. Accuracy measures the overall proportion of correctly classified images, while macro F1-score gives equal weight to each digit class. The classification report provides precision, recall, and F1-score for each class, and the confusion matrix shows the distribution of correct and incorrect predictions.
 
 \section{Results}
+
 \subsection{Boruta Selection Results}
-% Summarize selected features and include relevant figures or tables.
+
+Boruta selected 50 relevant pixel features from the original 64 features, while 14 features were rejected. No tentative features remained after the selection process. Thus, the ANN was trained using 50 selected pixel intensities instead of all 64.
+
+The selected pixels are distributed across different regions of the 8 $\times$ 8 images. The feature-selection result is illustrated in \autoref{fig:boruta_selection}, where the confirmed pixels are highlighted.
+
+\shot{boruta_selected_pixels.png}{Average training image and pixel locations selected by Boruta.}{fig:boruta_selection}
 
 \subsection{Classification Performance}
-% Report evaluation metrics and discuss the confusion matrix and errors.
+
+The ANN was evaluated on 360 previously unseen test images. It correctly classified 354 images, achieving an accuracy of 98.33\% and a macro-averaged F1-score of 0.9835.
+
+The classification report shows strong performance across all ten digit classes. Digit 2, 3, and 7 achieved an F1-score of 1.000, while digit 1 had the lowest recall (0.947). The confusion matrix also indicates that most predictions were correct, with only six misclassifications.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Overall classification performance on the test set.}
+    \label{tab:performance}
+    \begin{tabular}{lc}
+        \hline
+        \textbf{Metric} & \textbf{Result} \\
+        \hline
+        Test images & 360 \\
+        Correct predictions & 354 \\
+        Incorrect predictions & 6 \\
+        Accuracy & 98.33\% \\
+        Macro F1-score & 0.9835 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The confusion matrix is presented in \autoref{fig:confusion_matrix}. Its diagonal entries represent correct predictions, while the off-diagonal entries indicate misclassified digits.
+
+\shot{confusion_matrix.png}{Confusion matrix for ANN predictions on the test set.}{fig:confusion_matrix}
 
 \section{Discussion}
-% Interpret findings, limitations, and possible sources of error.
+
+The results show that the ANN achieved high classification performance using the 50 features selected by Boruta. The model correctly classified 354 out of 360 test images, achieving 98.33\% accuracy and a macro F1-score of 0.9835. This indicates that the selected pixel locations retained useful information for distinguishing handwritten digits while reducing the number of input features from 64 to 50.
+
+The model performed well across all ten digit classes. Digits 2, 3, and 7 achieved perfect F1-scores of 1.000, while digit 1 had the lowest recall (0.947). This indicates that a small proportion of images belonging to digit 1 were incorrectly classified. Variations in handwriting styles and similarities between digit shapes may contribute to these misclassifications.
+
+There are some limitations to this study. First, the experiment used a single training-test split and did not include cross-validation. Second, the performance was evaluated using only one ANN architecture and one set of parameter values. Finally, no baseline ANN using all 64 features was evaluated. Therefore, although the selected-feature model achieved 98.33\% accuracy, it is not possible to conclude that Boruta improved classification performance compared with using all available features.
 
 \section{Conclusion}
-% Summarize the outcome and suggest practical next steps.
+
+This study applied Boruta feature selection and an Artificial Neural Network to classify handwritten digits from the Scikit-learn Digits dataset. Boruta selected 50 relevant pixel features from the original 64, and the ANN achieved 98.33\% accuracy with a macro F1-score of 0.9835 on the test set.
+
+The findings demonstrate that the selected-feature ANN performed well on the held-out test data. Future work could compare its performance with an ANN trained on all 64 features, test alternative network architectures, and use cross-validation to obtain a more reliable assessment of model performance.
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
 
 \printbibliography[heading=none]
 
-\appendix
-\section{Additional Material}
+% \appendix
+% \section{Additional Material}
 \end{document}
