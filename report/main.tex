@@ -238,8 +238,12 @@ The primary objectives of this study are:
 \end{itemize}
 
 \section{Dataset and Preprocessing}
-% Describe the scikit-learn Digits dataset, features, target classes, and split.
-% Explain any preprocessing and the decisions behind it.
+
+This study uses the Digits dataset available in Scikit-learn. It contains 1,797 grayscale images of handwritten digits from 0 to 9. Each image is represented by an 8 $\times$ 8 grid of pixels, resulting in 64 features per image. Each pixel has an intensity value ranging from 0 to 16, where higher values represent darker pixels. The target variable consists of ten classes, corresponding to the digits 0–9.
+
+The dataset was divided into training and test sets using an 80:20 ratio. This resulted in 1,437 training images and 360 test images. Stratified sampling was used to maintain approximately the same proportion of each digit in both sets. A fixed random state of 20251702 was applied to ensure reproducibility.
+
+Before feature selection, the training and test sets were separated to prevent data leakage. The Boruta algorithm was then fitted using only the training data, and the selected features were applied to both sets. Boruta identified 50 relevant features out of the original 64 pixel features. Finally, \texttt{StandardScaler} was applied within the ANN pipeline to standardize the selected features before model training. No missing-value imputation was required.
 
 \section{Methodology}
 \subsection{Boruta Feature Selection}
